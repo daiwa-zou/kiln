@@ -39,6 +39,8 @@ export const MARKDOWN: { name: string; src: string; headingOffset?: number }[] =
   { name: "ordered list", src: "1. first\n2. second\n3. third" },
   { name: "list then paragraph", src: "- a\n- b\n\nAfter the list." },
   { name: "table", src: "| Cone | Temp |\n|---|---|\n| 06 | 999 C |\n| 6 | 1222 C |" },
+  { name: "table with escaped-pipe wikilinks", src: "| Page | Note |\n|---|---|\n| [[glaze-chemistry\\|Glazes]] | a \\| b |\n| [[concepts/no-such-page.md\\|Missing]] | [[cone-ratings]] |" },
+  { name: "escaped-pipe wikilink in prose", src: "See [[glaze-chemistry\\|the glaze page]]." },
   { name: "fenced code", src: "```\nconst x = 1 < 2;\n```\n\nAfter." },
   { name: "blockquote", src: "> A quoted line\n> and another." },
   { name: "horizontal rule", src: "Above.\n\n---\n\nBelow." },

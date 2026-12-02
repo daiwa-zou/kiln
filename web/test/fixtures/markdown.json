@@ -167,6 +167,22 @@
       }
     },
     {
+      "name": "table with escaped-pipe wikilinks",
+      "src": "| Page | Note |\n|---|---|\n| [[glaze-chemistry\\|Glazes]] | a \\| b |\n| [[concepts/no-such-page.md\\|Missing]] | [[cone-ratings]] |",
+      "output": {
+        "html": "<table><thead><tr><th>Page</th><th>Note</th></tr></thead><tbody><tr><td><a class=\"wikilink\" href=\"#/page/glaze-chemistry\">Glazes</a></td><td>a | b</td></tr><tr><td><span class=\"wikilink dead\" title=\"No page for no-such-page yet\">Missing</span></td><td><a class=\"wikilink\" href=\"#/page/cone-ratings\">Cone ratings</a></td></tr></tbody></table>",
+        "cites": []
+      }
+    },
+    {
+      "name": "escaped-pipe wikilink in prose",
+      "src": "See [[glaze-chemistry\\|the glaze page]].",
+      "output": {
+        "html": "<p>See <a class=\"wikilink\" href=\"#/page/glaze-chemistry\">the glaze page</a>.</p>",
+        "cites": []
+      }
+    },
+    {
       "name": "fenced code",
       "src": "```\nconst x = 1 < 2;\n```\n\nAfter.",
       "output": {

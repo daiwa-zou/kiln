@@ -9,7 +9,13 @@ import (
 // wikilinkPattern matches [[target]] and [[target|alias]]. Targets may be bare
 // slugs ("kafka-consumer-groups") or directory-qualified
 // ("concepts/kafka-consumer-groups"); both resolve to the same page.
-var wikilinkPattern = regexp.MustCompile(`\[\[([^\]\|]+?)(?:\|([^\]]*?))?\]\]`)
+//
+// The separator may also be written `\|`. Inside a markdown table an unescaped
+// pipe ends the cell, so models escape it there, and GFM reads `\|` as a
+// literal pipe. Without this the backslash stayed on the target and every
+// aliased link in a table counted as unresolved. The lazy target leaves the
+// backslash for the separator to take.
+var wikilinkPattern = regexp.MustCompile(`\[\[([^\]\|]+?)(?:\\?\|([^\]]*?))?\]\]`)
 
 // Link is one wikilink occurrence in a page body.
 type Link struct {
