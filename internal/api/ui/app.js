@@ -664,7 +664,11 @@ function markdownHTML(src, headingOffset) {
   };
   const isTableRow = (s) => /^\s*\|.*\|\s*$/.test(s);
   const isTableRule = (s) => /^\s*\|[\s:|-]+\|\s*$/.test(s);
-  const splitRow = (s) => s.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+  // Cells split on unescaped pipes only, and `\|` becomes a literal pipe, as
+  // in GFM: a model writes [[slug\|Alias]] in a table because a bare pipe
+  // would end the cell there.
+  const splitRow = (s) => s.trim().replace(/^\||(?<!\\)\|$/g, "").split(/(?<!\\)\|/)
+    .map((c) => c.trim().replace(/\\\|/g, "|"));
 
   for (let i = 0; i < lines.length; i++) {
     const raw = lines[i];
@@ -1120,7 +1124,9 @@ function inlineText(text) {
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/(^|[^*\w])\*([^*\n]+)\*(?!\w)/g, "$1<em>$2</em>")
     .replace(/~~([^~]+)~~/g, "<del>$1</del>")
-    .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, target, alias) => {
+    // `\|` separates an alias too, as in wiki/links.go; the lazy target leaves
+    // the backslash for the separator, so the slug does not end in one.
+    .replace(/\[\[([^\]|]+?)(?:\\?\|([^\]]+))?\]\]/g, (_, target, alias) => {
       // The captured target is entity-encoded (the whole source was escaped
       // first); decode before comparing with real slugs or any page whose
       // name contains & or an apostrophe renders as a false dead link.
